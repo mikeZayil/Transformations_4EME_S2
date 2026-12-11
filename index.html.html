@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapitre 4 – Séance 2 – Bilan d'une transformation chimique</title>
+<style>
+:root{
+  --bleu:#1f4e9c; --bleu-clair:#eaf0fa; --bleu-bord:#bfd0ec;
+  --vert:#15803d; --vert-clair:#f0fdf4; --vert-bord:#bbf7d0;
+  --rouge:#b91c1c; --rouge-clair:#fef2f2; --rouge-bord:#fecaca;
+  --ambre:#b45309; --ambre-clair:#fffbeb; --ambre-bord:#fde68a;
+  --encre:#111827; --gris:#4b5563; --trait:#d1d5db; --fond:#f8fafc;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:19px;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 150px}
+header.bandeau{background:var(--bleu);color:#fff;padding:16px 18px;margin-bottom:16px;
+  border-radius:0 0 18px 18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header.bandeau .inner{max-width:820px;margin:0 auto}
+header.bandeau h1{margin:0;font-size:21px}
+header.bandeau p{margin:4px 0 0;font-size:15px;opacity:.92}
+
+.chips{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.chip{flex:1 1 150px;padding:10px 12px;border-radius:12px;border:2px solid var(--trait);background:#fff;
+  font-size:15px;font-weight:700;text-align:center;color:var(--gris);cursor:default}
+.chip.ici{border-color:var(--bleu);color:var(--bleu);background:var(--bleu-clair)}
+.chip.fini{border-color:var(--vert-bord);color:var(--vert);background:var(--vert-clair)}
+.chip.ouvert{cursor:pointer}
+.chip.ferme{opacity:.55}
+.progression{display:flex;gap:4px;margin:0 0 16px}
+.progression span{flex:1;height:7px;border-radius:4px;background:var(--trait)}
+.progression span.ok{background:var(--vert)}
+.progression span.ici{background:var(--bleu)}
+.progression span.opt{opacity:.55}
+
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:18px;margin:18px 0 8px;color:var(--bleu)}
+p{margin:0 0 12px}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:16px;padding:18px;margin-bottom:16px;
+  box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.carte.bleu{background:var(--bleu-clair);border-color:var(--bleu-bord)}
+.carte.vert{background:var(--vert-clair);border-color:var(--vert-bord)}
+.carte.rouge{background:var(--rouge-clair);border-color:var(--rouge-bord)}
+.carte.ambre{background:var(--ambre-clair);border-color:var(--ambre-bord)}
+.pastille{display:inline-block;background:var(--bleu);color:#fff;border-radius:999px;
+  padding:3px 13px;font-size:14px;font-weight:700;margin-bottom:8px}
+.pastille.opt{background:var(--ambre)}
+.formule{font-weight:800;color:var(--bleu);white-space:nowrap}
+.eq{text-align:center;font-size:26px;font-weight:800;color:var(--bleu);margin:12px 0}
+
+button{font-family:inherit;font-size:19px;font-weight:700;border:none;border-radius:14px;
+  padding:15px 20px;cursor:pointer;color:#fff;background:var(--bleu);width:100%;margin-top:8px}
+button:active{transform:translateY(1px)}
+button.secondaire{background:#fff;color:var(--bleu);border:2px solid var(--bleu-bord)}
+button.valide{background:var(--vert)}
+button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
+.barre-bas{position:fixed;left:0;right:0;bottom:0;background:rgba(248,250,252,.96);
+  backdrop-filter:blur(8px);border-top:1px solid var(--trait);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.barre-bas .inner{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.barre-bas button{margin:0}
+.barre-bas .retour{width:auto;flex:0 0 auto;padding:15px 18px}
+
+select,input[type=text]{font-family:inherit;font-size:19px;padding:11px 10px;border:2px solid var(--trait);
+  border-radius:12px;background:#fff;color:var(--encre)}
+select{max-width:100%}
+input.num{width:84px;text-align:center;font-weight:700;font-size:22px}
+select:focus,input:focus{outline:none;border-color:var(--bleu)}
+.ko{border-color:var(--rouge)!important;background:var(--rouge-clair)!important}
+.ok{border-color:var(--vert)!important;background:var(--vert-clair)!important}
+
+.ligne-cl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:2px solid var(--trait);
+  border-radius:12px;background:#fff;margin:8px 0}
+.ligne-cl .nom{flex:1 1 200px;font-weight:700}
+.bt-cl{width:auto;flex:0 0 auto;margin:0;padding:10px 14px;font-size:16px;background:#fff;color:var(--encre);border:2px solid var(--trait)}
+.bt-cl.choisi{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.bilan{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.bilan .sym{font-size:26px;font-weight:800;color:var(--bleu)}
+.bilan select{flex:1 1 150px;min-width:140px}
+.choix{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--trait);
+  border-radius:12px;background:#fff;margin:8px 0;cursor:pointer}
+.choix input{width:24px;height:24px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--bleu)}
+.choix.ok,.choix.ko{border-width:2px}
+table.grille{width:100%;border-collapse:collapse;margin:10px 0}
+table.grille th,table.grille td{padding:8px 6px;border-bottom:1px solid var(--trait);text-align:center}
+table.grille th{font-size:16px;color:var(--gris)}
+table.grille td:first-child,table.grille th:first-child{text-align:left;font-weight:700}
+.mols{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin:6px 0 10px}
+figure.mol{margin:0;text-align:center}
+figure.mol svg{display:block;margin:0 auto;max-width:100%;height:auto}
+figcaption{font-size:14px;color:var(--gris)}
+.legende{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:15px;color:var(--gris);margin:4px 0 6px}
+.pt{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid #333;vertical-align:-2px;margin-right:5px}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:600}
+.msg.ko{background:var(--rouge-clair);border:2px solid var(--rouge-bord);color:var(--rouge)}
+.msg.ok{background:var(--vert-clair);border:2px solid var(--vert-bord);color:var(--vert)}
+.indice{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--ambre-clair);border:2px solid var(--ambre-bord);color:#78350f}
+.verrou{display:flex;gap:10px;align-items:stretch;margin-top:8px}
+.verrou input{flex:1}
+.verrou button{width:auto;margin:0;padding:12px 18px;flex:0 0 auto}
+.aide{font-size:15px;color:var(--gris)}
+table.recap{width:100%;border-collapse:collapse;margin:6px 0}
+table.recap td{padding:9px 6px;border-bottom:1px solid var(--trait);font-size:17px;vertical-align:top}
+table.recap td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.bravo{background:var(--bleu);color:#fff;border-radius:16px;padding:18px;text-align:center;margin:10px 0}
+.bravo .gros{font-size:40px;font-weight:800;line-height:1.1}
+#cours{display:none}
+.nom-pdf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.nom-pdf input{flex:1 1 220px}
+@media print{
+  @page{size:A4;margin:13mm}
+  html,body{background:#fff}
+  header.bandeau,.wrap,.barre-bas{display:none!important}
+  #cours{display:block;color:#000;font-size:11.5pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cours h1{font-size:17pt;color:#1f4e9c;margin:0 0 4px}
+  #cours .c-id{margin:0 0 6px;font-size:11pt}
+  #cours .c-band{background:#1f4e9c;color:#fff;font-weight:700;font-size:12.5pt;padding:4px 8px;margin:12px 0 6px;break-after:avoid}
+  #cours p{margin:0 0 5px}
+  #cours ul{margin:2px 0 6px;padding-left:20px}
+  #cours li{margin-bottom:3px}
+  #cours table{width:100%;border-collapse:collapse;margin:4px 0 6px;break-inside:avoid}
+  #cours th,#cours td{border:1px solid #888;padding:3px 7px;text-align:center;font-size:11pt}
+  #cours th{background:#dce6f4}
+  #cours td:first-child,#cours th:first-child{text-align:left}
+  #cours .c-mols{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:4px 0;break-inside:avoid}
+  #cours .c-eq{text-align:center;font-size:14pt;font-weight:700;color:#1f4e9c;margin:6px 0}
+  #cours .c-ret{margin:4px 0 6px}
+  #cours figcaption{font-size:9pt;color:#444}
+  #cours .c-pied{margin-top:10px;font-size:9pt;color:#555;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="inner">
+  <h1>Chapitre 4 – Les transformations chimiques</h1>
+  <p>Séance 2 · à ton rythme : tu avances quand l'étape est validée</p>
+</div></header>
+<div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="progression" id="progression"></div>
+  <div id="ecran"></div>
+</div>
+<section id="cours" aria-hidden="true"></section>
+<div class="barre-bas"><div class="inner" id="barre"></div></div>
+
+<script>
+/* ===================== RÉGLAGES ENSEIGNANT ===================== */
+const CODE_PROF = "CH4PROF";  // code pour débloquer une étape
+const ESSAIS_AVANT_BLOCAGE = 3; // après ce nombre d'erreurs : « appelle ton professeur »
+const CLE = "ch4_s2_v1";
+/* =============================================================== */
+
+/* ---------- modèles moléculaires (H blanc, C noir, O rouge) ---------- */
+const COUL = {H:"#ffffff", C:"#222222", O:"#d62728"};
+function A(x,y,r,s){
+  const t = s==="H" ? "#222" : "#fff";
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${COUL[s]}" stroke="#333" stroke-width="2"/>`+
+         `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${r>15?15:12}" font-weight="700" fill="${t}" font-family="Arial,sans-serif">${s}</text>`;
+}
+function L(x1,y1,x2,y2){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#888" stroke-width="5" stroke-linecap="round"/>`; }
+const SVG = {
+  H2O:{w:120,h:90, b:L(60,30,28,68)+L(60,30,92,68)+A(60,30,20,"O")+A(28,68,12,"H")+A(92,68,12,"H")},
+  CO2:{w:140,h:60, b:L(25,30,70,30)+L(70,30,115,30)+A(25,30,20,"O")+A(70,30,17,"C")+A(115,30,20,"O")},
+  O2: {w:100,h:60, b:L(30,30,70,30)+A(30,30,20,"O")+A(70,30,20,"O")},
+  CH4:{w:120,h:100,b:L(60,50,60,12)+L(60,50,98,50)+L(60,50,60,88)+L(60,50,22,50)+A(60,50,17,"C")+A(60,12,12,"H")+A(98,50,12,"H")+A(60,88,12,"H")+A(22,50,12,"H")}
+};
+function mol(k, leg, larg){
+  const m = SVG[k];
+  return `<figure class="mol"><svg viewBox="0 0 ${m.w} ${m.h}" width="${larg||Math.round(m.w*1.1)}" role="img" aria-label="Modèle de ${leg}">${m.b}</svg><figcaption>${leg}</figcaption></figure>`;
+}
+const LEGENDE = `<div class="legende"><span><i class="pt" style="background:#fff"></i>H : blanc</span><span><i class="pt" style="background:#222"></i>C : noir</span><span><i class="pt" style="background:#d62728"></i>O : rouge</span></div>`;
+
+/* ---------- les étapes ---------- */
+function qcm(id,g,titre,intro,question,bonne,fausses,indices,retiens){
+  return {id,g,titre,intro,type:"qcm",question,options:[bonne].concat(fausses),attendu:{q:"0"},indices,retiens};
+}
+const STEPS = [
+/* ================= GRAND 3 : Bilan d'une transformation chimique ================= */
+{id:"3a",g:3,titre:"Ce qui disparaît, ce qui apparaît",type:"classer",
+ intro:`<p>La bougie brûle : c'est une <strong>transformation chimique</strong>. Pendant cette transformation, certaines espèces chimiques <strong>disparaissent</strong> et d'autres <strong>apparaissent</strong>.</p><p>Pour chaque espèce, indique ce qui se passe.</p>`,
+ items:[{k:"cire",t:"Paraffine (cire)"},{k:"o2",t:"Dioxygène"},{k:"co2",t:"Dioxyde de carbone"},{k:"eau",t:"Eau"}],
+ attendu:{cire:"R",o2:"R",co2:"P",eau:"P"},
+ indices:["Au départ, qu'est-ce qu'il faut pour que la bougie brûle ? De la cire et un gaz de l'air.","À la fin, on a trouvé du dioxyde de carbone (l'eau de chaux se trouble) et de l'eau (le sulfate de cuivre anhydre devient bleu).","Disparaissent : la paraffine et le dioxygène. Apparaissent : le dioxyde de carbone et l'eau."],
+ retiens:`Les espèces qui <strong>disparaissent</strong> s'appellent les <strong>réactifs</strong>. Celles qui <strong>apparaissent</strong> s'appellent les <strong>produits</strong>.`},
+
+{id:"3b",g:3,titre:"Écrire le bilan en mots",type:"bilan",
+ intro:`<p>Un bilan s'écrit : <strong>réactifs → produits</strong>. La flèche se lit « <strong>donne</strong> ».</p><p>Complète le bilan de la combustion de la bougie avec les quatre espèces.</p>`,
+ options:[["cire","paraffine (cire)"],["o2","dioxygène"],["co2","dioxyde de carbone"],["eau","eau"]],
+ cles:["s0","s1","s2","s3"],
+ solution:{s0:"cire",s1:"o2",s2:"co2",s3:"eau"},
+ verif(rep){
+   const bad=[]; const g=[rep.s0,rep.s1].sort().join("|"), d=[rep.s2,rep.s3].sort().join("|");
+   if(g!=="cire|o2") bad.push("s0","s1");
+   if(d!=="co2|eau") bad.push("s2","s3");
+   return bad;
+ },
+ indices:["Les réactifs sont à gauche de la flèche, les produits à droite.","À gauche : les deux espèces qui disparaissent. À droite : les deux qui apparaissent.","Paraffine et dioxygène à gauche (dans l'ordre que tu veux), dioxyde de carbone et eau à droite."],
+ retiens:`Bilan : <strong>paraffine + dioxygène → dioxyde de carbone + eau</strong>. On peut le généraliser : <strong>A + B → C + D</strong> (A et B : réactifs ; C et D : produits).`},
+
+qcm("3c",3,"Pourquoi une flèche ?",`<p>Dans un bilan, on ne met pas un signe « = » mais une flèche.</p>`,
+ "Pourquoi une flèche ?",
+ "Elle indique le sens de la transformation : on part des réactifs pour obtenir les produits",
+ ["Parce que les réactifs et les produits sont les mêmes espèces","Parce que la masse augmente pendant la transformation","Il n'y a aucune raison : on peut mettre un signe égal"],
+ ["Pense à ce que fait la bougie : elle part de la cire et du dioxygène, et elle aboutit à d'autres espèces.","Les espèces avant et après ne sont pas les mêmes : un signe « = » serait faux."]),
+
+qcm("3d",3,"Lire A + B → C + D",`<p>Un autre bilan, écrit avec des lettres : <span class="eq" style="display:block">A + B → C + D</span></p>`,
+ "Quelles lettres désignent les produits ?",
+ "C et D",["A et B","A et D","B et C"],
+ ["Les produits sont les espèces qui apparaissent : de quel côté de la flèche sont-elles ?","Les produits sont à droite de la flèche."]),
+
+qcm("3e",3,"Qui a énoncé la loi de conservation ?",
+ `<p>Au XVIII<sup>e</sup> siècle, un chimiste montre, en <strong>pesant</strong>, que dans une transformation il y a <strong>autant de matière avant qu'après</strong>. On résume souvent cette loi par la phrase célèbre : « <em>rien ne se perd, rien ne se crée, tout se transforme</em> ».</p>`,
+ "Quel chimiste est à l'origine de cette loi ?",
+ "Antoine Lavoisier, XVIIIᵉ siècle",
+ ["Albert Einstein, XXᵉ siècle","Dmitri Mendeleïev, XIXᵉ siècle","Galilée, XVIIᵉ siècle"],
+ ["Il est considéré comme le père de la chimie moderne et il a étudié la combustion.","Son prénom est Antoine."]),
+
+{id:"3f",g:3,titre:"Les atomes se perdent-ils ?",type:"qcm",
+ intro:`<p>Avec la bougie, il reste beaucoup moins de cire à la fin. Mais Lavoisier dit que rien ne se perd.</p>`,
+ question:"Pendant une transformation chimique, des atomes peuvent être perdus.",
+ options:["Faux : les atomes se conservent, ils sont seulement redistribués dans de nouvelles espèces","Vrai : la cire a disparu, donc ses atomes ont disparu aussi"],
+ attendu:{q:"0"},
+ indices:["La cire n'a pas été détruite : elle a réagi avec le dioxygène. Que sont devenus ses atomes ?","Les atomes se retrouvent dans les produits (dioxyde de carbone et eau), qui partent dans l'air."],
+ retiens:`<strong>Je retiens (III)</strong> : dans une transformation chimique, des <strong>réactifs</strong> disparaissent et des <strong>produits</strong> apparaissent. On écrit le bilan <strong>réactifs → produits</strong>. Les <strong>atomes se conservent</strong> (Lavoisier, XVIII<sup>e</sup> siècle). Recopie ces trois phrases sur ta feuille.`},
+
+/* ================= GRAND 4 : Lire une formule ================= */
+{id:"4a",g:4,titre:"Une formule, c'est un code",type:"info",
+ intro:`<p>La matière est faite de <strong>molécules</strong>, elles-mêmes faites d'<strong>atomes</strong>. La <strong>formule</strong> d'une molécule dit quels atomes elle contient.</p>
+ <p>L'eau a pour formule <span class="formule">H₂O</span>. Le <strong>petit chiffre</strong> en bas à droite d'un symbole (l'<strong>indice</strong>) dit <strong>combien d'atomes</strong> de cette sorte il y a. Pas de chiffre : <strong>1 seul atome</strong>.</p>
+ <p><span class="formule">H₂O</span> = <strong>2 atomes d'hydrogène</strong> (H) + <strong>1 atome d'oxygène</strong> (O).</p>
+ <div class="mols">${mol("H2O","eau H₂O")}${mol("CO2","dioxyde de carbone CO₂")}${mol("O2","dioxygène O₂")}${mol("CH4","méthane CH₄")}</div>${LEGENDE}`},
+
+{id:"4b",g:4,titre:"Les couleurs des modèles",type:"couleurs",
+ intro:`<p>Dans les boîtes de modèles moléculaires, chaque sorte d'atome a sa couleur. Associe chaque atome à la couleur de son modèle.</p>`,
+ champs:[["H","Hydrogène (H)"],["C","Carbone (C)"],["O","Oxygène (O)"]],
+ coul:[["blanc","blanc"],["noir","noir"],["rouge","rouge"],["bleu","bleu"]],
+ attendu:{H:"blanc",C:"noir",O:"rouge"},
+ indices:["Regarde les modèles de l'étape précédente et la légende.","L'hydrogène est le plus petit atome, en blanc. Le carbone est noir. L'oxygène est rouge."]},
+
+{id:"4c",g:4,titre:"Compter les atomes",type:"grille",
+ intro:`<p>Pour chaque molécule, écris le <strong>nombre d'atomes</strong> de chaque sorte. S'il n'y en a pas, écris <strong>0</strong>.</p>`,
+ entetes:["Molécule","Carbone (C)","Hydrogène (H)","Oxygène (O)"],
+ lignes:[["H₂O",0,2,1],["CO₂",1,0,2],["O₂",0,0,2],["CH₄",1,4,0]],
+ indices:["Lis l'indice à droite de chaque symbole. Pas d'indice : 1 atome.","H₂O : pas de C, 2 H, 1 O. Reprends la même méthode pour les autres."]},
+
+qcm("4d",4,"Lire CO₂",`<p>Le dioxyde de carbone, gaz produit par la combustion, a pour formule <span class="formule">CO₂</span>.</p>`,
+ "Que signifie la formule CO₂ ?",
+ "Une molécule formée de 1 atome de carbone et 2 atomes d'oxygène",
+ ["Une molécule formée de 2 atomes de carbone et 1 atome d'oxygène","Une molécule formée de 1 atome de carbone et 1 atome d'oxygène","Une molécule formée de 3 atomes de carbone"],
+ ["L'indice 2 est écrit à droite de quelle lettre ?","C n'a pas d'indice : il y en a 1. O est suivi du 2."]),
+
+qcm("4e",4,"Atome ou molécule ?",`<p>Le dioxygène de l'air a pour formule <span class="formule">O₂</span>.</p>`,
+ "Que représente O₂ ?",
+ "Une molécule formée de 2 atomes d'oxygène",
+ ["Un seul atome d'oxygène","Deux molécules d'oxygène","Un atome de dioxygène"],
+ ["Une molécule est un ensemble d'atomes liés entre eux. Combien l'indice indique-t-il d'atomes ?","Le 2 est un indice : il compte les atomes dans une seule molécule."]),
+
+qcm("4f",4,"Écrire une formule (1)",`<p>Pour écrire une formule, on écrit le symbole de chaque atome, suivi de son <strong>indice</strong>.</p>`,
+ "Le méthane est formé de 1 atome de carbone et 4 atomes d'hydrogène. Quelle est sa formule ?",
+ "CH₄",["C₄H","C₄H₄","CH"],
+ ["L'indice se met à droite du symbole auquel il se rapporte.","Un seul atome de carbone : pas d'indice pour C. 4 atomes d'hydrogène : indice 4 pour H."]),
+
+qcm("4g",4,"Écrire une formule (2)",`<p>L'octane, un carburant, est une molécule plus grosse.</p>`,
+ "L'octane est formé de 8 atomes de carbone et 18 atomes d'hydrogène. Quelle est sa formule ?",
+ "C₈H₁₈",["C₁₈H₈","C₈H₈","C₂₆H"],
+ ["Écris le carbone d'abord, avec son nombre d'atomes en indice.","C avec l'indice 8, puis H avec l'indice 18."],
+ `<strong>Je retiens (IV)</strong> : une formule indique <strong>quels atomes</strong> forment la molécule et <strong>combien</strong> de chaque sorte (l'indice). H₂O : 2 H et 1 O. Recopie cette phrase et la formule de l'eau sur ta feuille.`),
+
+/* ================= GRAND 5 : Lire un bilan ================= */
+{id:"5a",g:5,titre:"Lire une équation",type:"info",
+ intro:`<p>Les chimistes écrivent le bilan avec les <strong>formules</strong>. Voici la combustion du <strong>méthane</strong> (le gaz naturel qui chauffe les maisons) :</p>
+ <div class="eq">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
+ <div class="mols">${mol("CH4","1 CH₄",92)}<span class="eq">+</span>${mol("O2","O₂",80)}${mol("O2","O₂",80)}<span class="eq">→</span>${mol("CO2","1 CO₂",110)}<span class="eq">+</span>${mol("H2O","H₂O",92)}${mol("H2O","H₂O",92)}</div>${LEGENDE}
+ <p>Le chiffre <strong>devant</strong> une formule (le <strong>coefficient</strong>) dit <strong>combien de molécules</strong> il y a. Donc <span class="formule">2 O₂</span> = 2 molécules de dioxygène = 2 × 2 = <strong>4 atomes d'oxygène</strong>.</p>
+ <p>Ici l'équation est <strong>donnée</strong> : tu n'as pas à l'ajuster, seulement à la <strong>lire</strong>.</p>`},
+
+qcm("5b",5,"Repérer les réactifs",`<div class="eq">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>`,
+ "Quels sont les réactifs ?",
+ "CH₄ et O₂",["CO₂ et H₂O","CH₄ et CO₂","O₂ et H₂O"],
+ ["Les réactifs sont les espèces qui disparaissent : à gauche de la flèche.","À gauche de la flèche, on lit CH₄ et O₂."]),
+
+qcm("5c",5,"Lire un coefficient",`<div class="eq">CH₄ + 2 O₂ → CO₂ + <u>2 H₂O</u></div>`,
+ "Que signifie « 2 H₂O » ?",
+ "2 molécules d'eau, soit 4 atomes d'hydrogène et 2 atomes d'oxygène",
+ ["1 molécule d'eau, soit 2 atomes d'hydrogène et 1 atome d'oxygène","1 molécule formée de 2 atomes d'hydrogène et 2 atomes d'oxygène","22 atomes d'hydrogène et d'oxygène"],
+ ["Le 2 devant la formule multiplie toute la molécule.","1 molécule H₂O contient 2 H et 1 O. Avec 2 molécules, multiplie par 2."]),
+
+{id:"5d",g:5,titre:"Le tableau avant / après",type:"grille",
+ intro:`<p>Compte les atomes de chaque sorte <strong>avant</strong> (réactifs) et <strong>après</strong> (produits).</p><div class="eq">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div><p class="aide">Aide : avant = CH₄ et 2 O₂ ; après = CO₂ et 2 H₂O. N'oublie pas de multiplier par le coefficient.</p>`,
+ entetes:["Atomes","Avant (réactifs)","Après (produits)"],
+ lignes:[["Carbone (C)",1,1],["Hydrogène (H)",4,4],["Oxygène (O)",4,4]],
+ indices:["Carbone : combien dans CH₄ ? combien dans CO₂ ?","Oxygène avant : 2 O₂ = 2 × 2 atomes. Oxygène après : CO₂ en a 2, et 2 H₂O en ont 2.","Avant : C 1, H 4, O 4. Après : C 1, H 4, O 4."]},
+
+{id:"5e",g:5,titre:"Que montre le tableau ?",type:"qcm",
+ intro:`<p>Regarde les nombres que tu viens d'écrire.</p>`,
+ question:"Que montre ce tableau ?",
+ options:["Il y a autant d'atomes de chaque sorte avant et après : les atomes se conservent, ils sont redistribués dans de nouvelles molécules","Il y a plus d'atomes après qu'avant","Des atomes d'oxygène ont disparu pendant la transformation","Les molécules se conservent : ce sont les mêmes avant et après"],
+ attendu:{q:"0"},
+ indices:["Compare, ligne par ligne, la colonne « avant » et la colonne « après ».","Les nombres sont identiques. Mais les molécules, elles, ne sont plus les mêmes : CH₄ et O₂ ont disparu, CO₂ et H₂O sont apparues."],
+ retiens:`Il y a <strong>autant d'atomes de chaque sorte avant et après</strong> : c'est la <strong>loi de Lavoisier</strong> à l'échelle des atomes.`},
+
+{id:"5f",g:5,titre:"Tester un autre bilan",type:"grille",
+ intro:`<p>Un bilan est dit <strong>équilibré</strong> quand il y a <strong>autant d'atomes de chaque sorte avant et après</strong>. Teste celui de la synthèse de l'eau (l'équation est donnée) :</p><div class="eq">H₂ + O₂ → H₂O</div><p class="aide">Aide : H₂ contient 2 atomes H ; O₂ contient 2 atomes O ; H₂O contient 2 atomes H et 1 atome O.</p>`,
+ entetes:["Atomes","Avant (réactifs)","Après (produits)"],
+ lignes:[["Hydrogène (H)",2,2],["Oxygène (O)",2,1]],
+ indices:["Avant : H₂ donne 2 H ; O₂ donne 2 O. Après : H₂O donne 2 H et 1 O.","Hydrogène : 2 avant, 2 après. Oxygène : 2 avant, mais 1 après."],
+ retiens:`Les nombres d'atomes d'oxygène sont différents (2 avant, 1 après) : ce bilan <strong>n'est pas équilibré</strong>.`},
+
+{id:"5g",g:5,titre:"Ce bilan est-il équilibré ?",type:"classer",
+ intro:`<p>Pour chaque bilan, <strong>compte les atomes</strong> de chaque sorte avant et après (sur ta feuille de brouillon), puis réponds. Les équations sont données : tu n'as pas à les modifier.</p>`,
+ btns:[["E","Équilibré"],["N","Pas équilibré"]],
+ items:[
+  {k:"e1",t:`<span class="formule">CH₄ + 2 O₂ → CO₂ + 2 H₂O</span>`},
+  {k:"e2",t:`<span class="formule">CH₄ + O₂ → CO₂ + H₂O</span>`},
+  {k:"e3",t:`<span class="formule">C + O₂ → CO₂</span>`},
+  {k:"e4",t:`<span class="formule">2 H₂ + O₂ → 2 H₂O</span>`},
+  {k:"e5",t:`<span class="formule">H₂O → H₂ + O₂</span>`}
+ ],
+ attendu:{e1:"E",e2:"N",e3:"E",e4:"E",e5:"N"},
+ finPossible:true,
+ indices:["Si un seul nombre d'atomes est différent entre l'avant et l'après, le bilan n'est pas équilibré.","Écris pour chaque équation : atomes avant (C, H, O) et atomes après. Compare.","Équilibrés : 1, 3 et 4. Pas équilibrés : 2 (H : 4 avant, 2 après ; O : 2 avant, 3 après) et 5 (O : 1 avant, 2 après)."],
+ retiens:`<strong>Je retiens (V)</strong> : dans une équation, le <strong>coefficient</strong> devant une formule donne le nombre de molécules ; le nombre d'atomes est <strong>coefficient × indice</strong>. Un bilan est <strong>équilibré</strong> quand il y a <strong>autant d'atomes de chaque sorte avant et après</strong>. Recopie ces deux phrases sur ta feuille, puis termine.`},
+
+{id:"5h",g:5,titre:"Défi pour ceux qui vont vite",type:"grille",optionnel:true,
+ intro:`<p><span class="pastille opt">Défi facultatif</span></p><p>Le propane, gaz des barbecues, brûle ainsi. Compte les atomes avant et après (l'équation est donnée).</p><div class="eq">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O</div>`,
+ entetes:["Atomes","Avant (réactifs)","Après (produits)"],
+ lignes:[["Carbone (C)",3,3],["Hydrogène (H)",8,8],["Oxygène (O)",10,10]],
+ indices:["Avant : C₃H₈ contient 3 C et 8 H ; 5 O₂ contiennent 5 × 2 atomes d'oxygène.","Après : 3 CO₂ = 3 C et 6 O ; 4 H₂O = 8 H et 4 O. Additionne les oxygènes."]}
+];
+
+const GRANDS = {3:"Bilan",4:"Formules",5:"Lire un bilan"};
+const ROMAIN = {1:"I",2:"II",3:"III",4:"IV",5:"V"};
+
+/* ---------- état ---------- */
+let D = {i:0, t0:null, t1:null, rep:{}, fait:{}, essais:{}, ordre:{}};
+try{ const s=localStorage.getItem(CLE); if(s) D=Object.assign(D,JSON.parse(s)); }catch(e){}
+function sauver(){ try{ localStorage.setItem(CLE,JSON.stringify(D)); }catch(e){} }
+
+const $ecran = document.getElementById("ecran");
+const $barre = document.getElementById("barre");
+const norm = v => String(v===undefined?"":v).trim().replace(",",".").toLowerCase();
+
+function accessible(n){ for(let j=0;j<n;j++){ if(!D.fait[STEPS[j].id]) return false; } return true; }
+function recapOK(){ return STEPS.every(s => s.optionnel || D.fait[s.id]); }
+function premier(g){ return STEPS.findIndex(s => s.g===g); }
+
+/* ---------- vérification ---------- */
+function cles(s){
+  if(s.cles) return s.cles;
+  if(s.type==="grille"){ const k=[]; s.lignes.forEach((l,r)=>{ for(let c=1;c<l.length;c++) k.push(r+"_"+c); }); return k; }
+  return Object.keys(s.attendu);
+}
+function attendu(s){
+  if(s.type==="grille"){ const a={}; s.lignes.forEach((l,r)=>{ for(let c=1;c<l.length;c++) a[r+"_"+c]=String(l[c]); }); return a; }
+  return s.attendu;
+}
+function complet(s,rep){ return cles(s).every(k => rep[k]!==undefined && String(rep[k]).trim()!==""); }
+function verifier(s,rep){
+  if(s.verif) return s.verif(rep);
+  const a=attendu(s), bad=[];
+  for(const k in a){ if(norm(rep[k])!==norm(a[k])) bad.push(k); }
+  return bad;
+}
+function solutionDe(s){ return s.solution ? Object.assign({},s.solution) : Object.assign({},attendu(s)); }
+
+/* ---------- rendu des étapes ---------- */
+function ordreDe(s){
+  if(!D.ordre[s.id]){
+    const o=s.options.map((_,i)=>i);
+    for(let i=o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; }
+    D.ordre[s.id]=o; sauver();
+  }
+  return D.ordre[s.id];
+}
+function champs(s,rep){
+  if(s.type==="info") return "";
+  if(s.type==="classer"){
+    return s.items.map(it=>`<div class="ligne-cl" data-m="${it.k}"><span class="nom">${it.t}</span>
+      ${(s.btns||[["R","Elle disparaît"],["P","Elle apparaît"]]).map(b=>`<button type="button" class="bt-cl ${rep[it.k]===b[0]?"choisi":""}" data-k="${it.k}" data-val="${b[0]}">${b[1]}</button>`).join("")}</div>`).join("");
+  }
+  if(s.type==="bilan"){
+    const sel=(k)=>`<select data-k="${k}" data-m="${k}"><option value="">— choisis —</option>${s.options.map(o=>`<option value="${o[0]}" ${rep[k]===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+    return `<div class="bilan">${sel("s0")}<span class="sym">+</span>${sel("s1")}<span class="sym">→</span>${sel("s2")}<span class="sym">+</span>${sel("s3")}</div>`;
+  }
+  if(s.type==="qcm"){
+    const o=ordreDe(s);
+    return `<p><strong>${s.question}</strong></p><div data-m="q">`+o.map(i=>`<label class="choix"><input type="radio" name="q" data-k="q" value="${i}" ${String(rep.q)===String(i)?"checked":""}><span>${s.options[i]}</span></label>`).join("")+`</div>`;
+  }
+  if(s.type==="couleurs"){
+    return s.champs.map(c=>`<div class="ligne-cl"><span class="nom">${c[1]}</span><select data-k="${c[0]}" data-m="${c[0]}"><option value="">— couleur —</option>${s.coul.map(o=>`<option value="${o[0]}" ${rep[c[0]]===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>`).join("");
+  }
+  if(s.type==="grille"){
+    let h=`<table class="grille"><tr>${s.entetes.map(e=>`<th>${e}</th>`).join("")}</tr>`;
+    s.lignes.forEach((l,r)=>{
+      h+=`<tr><td>${l[0]}</td>`;
+      for(let c=1;c<l.length;c++){ const k=r+"_"+c; h+=`<td><input class="num" type="text" inputmode="numeric" autocomplete="off" data-k="${k}" data-m="${k}" value="${rep[k]!==undefined?rep[k]:""}"></td>`; }
+      h+=`</tr>`;
+    });
+    return h+`</table>`;
+  }
+  return "";
+}
+
+function rendreEtape(){
+  const s=STEPS[D.i], f=D.fait[s.id];
+  if(!D.rep[s.id]) D.rep[s.id]={};
+  const rep=D.rep[s.id];
+  const ess=D.essais[s.id]||0;
+  $ecran.innerHTML = `
+  <div class="carte">
+    <span class="pastille ${s.optionnel?"opt":""}">${ROMAIN[s.g]}) ${GRANDS[s.g]}</span>
+    <h2>${s.titre}</h2>
+    ${s.intro||""}
+    <div id="champs">${champs(s,rep)}</div>
+    <div id="retour"></div>
+  </div>
+  <div id="retiens"></div>`;
+  if(f){
+    // étape déjà validée : champs verrouillés, bonne réponse affichée
+    if(f.prof) Object.assign(rep, solutionDe(s));
+    document.querySelectorAll("#champs input,#champs select,#champs .bt-cl").forEach(e=>e.disabled=true);
+    marquer(s,rep,true);
+    document.getElementById("retour").innerHTML = `<div class="msg ok">Étape validée${f.prof?" avec l'aide du professeur":""}.</div>`;
+    montrerRetiens(s);
+  }else if(ess>0){
+    messageErreur(s,rep,ess,false);
+  }
+  brancher(s,rep,!!f);
+  barre();
+  chrome();
+}
+function montrerRetiens(s){
+  const z=document.getElementById("retiens");
+  if(s.retiens) z.innerHTML=`<div class="carte vert">${s.retiens}</div>`;
+}
+function marquer(s,rep,toutBon){
+  const bad = toutBon ? [] : verifier(s,rep);
+  document.querySelectorAll("[data-m]").forEach(e=>{
+    const k=e.getAttribute("data-m");
+    e.classList.remove("ko","ok");
+    e.classList.add(bad.indexOf(k)>=0 ? "ko" : "ok");
+  });
+  return bad;
+}
+function messageErreur(s,rep,ess,juste){
+  const z=document.getElementById("retour");
+  const ind=(s.indices||[]); let h=`<div class="msg ko">Pas tout à fait : relis bien et essaie encore.</div>`;
+  if(ind.length){ h+=`<div class="indice"><strong>Coup de pouce :</strong> ${ind[Math.min(ess-1,ind.length-1)]}</div>`; }
+  if(ess>=ESSAIS_AVANT_BLOCAGE){
+    h+=`<div class="carte ambre" style="margin-top:12px"><strong>Tu bloques ? Appelle ton professeur.</strong>
+      <p class="aide">Seul le professeur peut débloquer l'étape en tapant son code.</p>
+      <div class="verrou"><input type="text" id="code" placeholder="Code professeur" autocapitalize="characters" autocomplete="off"><button type="button" id="b-code">Débloquer</button></div>
+      <p class="aide" id="msg-code"></p></div>`;
+  }
+  z.innerHTML=h;
+  const b=document.getElementById("b-code"); if(b) b.onclick=debloquer;
+}
+function brancher(s,rep,fige){
+  if(fige) return;
+  const maj=(k,v)=>{ rep[k]=v; sauver(); };
+  document.querySelectorAll("#champs .bt-cl").forEach(b=>b.onclick=()=>{
+    maj(b.dataset.k,b.dataset.val);
+    document.querySelectorAll(`#champs .bt-cl[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.toggle("choisi",x===b));
+    effacerMarques();
+  });
+  document.querySelectorAll("#champs select").forEach(e=>e.onchange=()=>{ maj(e.dataset.k,e.value); effacerMarques(); });
+  document.querySelectorAll("#champs input[type=radio]").forEach(e=>e.onchange=()=>{ maj("q",e.value); effacerMarques(); });
+  document.querySelectorAll("#champs input.num").forEach(e=>e.oninput=()=>{ maj(e.dataset.k,e.value); effacerMarques(); });
+}
+function effacerMarques(){ document.querySelectorAll("[data-m]").forEach(e=>e.classList.remove("ko","ok")); }
+
+/* ---------- actions ---------- */
+function valider(){
+  const s=STEPS[D.i]; const rep=D.rep[s.id]||{};
+  if(!D.t0){ D.t0=Date.now(); }
+  if(!complet(s,rep)){
+    document.getElementById("retour").innerHTML=`<div class="msg ko">Réponds d'abord à toutes les questions de l'étape.</div>`;
+    return;
+  }
+  const bad=marquer(s,rep,false);
+  if(bad.length===0){
+    D.fait[s.id]={ok:true,essais:(D.essais[s.id]||0)+1,prof:false};
+    sauver(); rendreEtape(); window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    D.essais[s.id]=(D.essais[s.id]||0)+1; sauver();
+    messageErreur(s,rep,D.essais[s.id],false);
+  }
+}
+function debloquer(){
+  const s=STEPS[D.i]; const v=(document.getElementById("code").value||"").trim().toUpperCase();
+  if(v===CODE_PROF.toUpperCase()){
+    D.fait[s.id]={ok:false,essais:D.essais[s.id]||0,prof:true}; sauver(); rendreEtape();
+  }else{
+    document.getElementById("msg-code").textContent="Code incorrect.";
+  }
+}
+function comprendre(){
+  const s=STEPS[D.i]; if(!D.t0) D.t0=Date.now();
+  D.fait[s.id]={ok:true,essais:1,prof:false}; sauver(); aller(D.i+1);
+}
+function aller(n){
+  if(n>=STEPS.length){ if(recapOK()){ if(!D.t1){D.t1=Date.now(); sauver();} D.i=STEPS.length; rendreRecap(); } return; }
+  if(n<0 || !accessible(n)) return;
+  D.i=n; sauver(); rendreEtape(); window.scrollTo({top:0});
+}
+function terminer(){ if(recapOK()){ if(!D.t1){D.t1=Date.now(); sauver();} D.i=STEPS.length; sauver(); rendreRecap(); } }
+
+/* ---------- barre du bas, puces, progression ---------- */
+function barre(){
+  const s=STEPS[D.i], f=D.fait[s.id];
+  const back = D.i>0 ? `<button type="button" class="secondaire retour" onclick="aller(D.i-1)">←</button>` : "";
+  let h=back;
+  if(f){
+    if(s.finPossible) h+=`<button type="button" class="secondaire" onclick="terminer()">Terminer</button><button type="button" onclick="aller(D.i+1)">Défi →</button>`;
+    else if(D.i===STEPS.length-1) h+=`<button type="button" class="valide" onclick="terminer()">Voir mon bilan →</button>`;
+    else h+=`<button type="button" onclick="aller(D.i+1)">Suivant →</button>`;
+  }else if(s.type==="info"){
+    h+=`<button type="button" class="valide" onclick="comprendre()">J'ai lu et compris →</button>`;
+  }else{
+    h+=`<button type="button" class="valide" onclick="valider()">Valider ✓</button>`;
+  }
+  $barre.innerHTML=h;
+}
+function chrome(){
+  const cur = STEPS[D.i] ? STEPS[D.i].g : 5;
+  document.getElementById("chips").innerHTML = [3,4,5].map(g=>{
+    const idx=STEPS.map((s,i)=>s.g===g&&!s.optionnel?i:-1).filter(i=>i>=0);
+    const fini=idx.every(i=>D.fait[STEPS[i].id]);
+    const ouvert=accessible(premier(g));
+    const cls=["chip", fini?"fini":(g===cur&&D.i<STEPS.length?"ici":""), ouvert?"ouvert":"ferme"].join(" ");
+    return `<div class="${cls}" ${ouvert?`onclick="aller(${premier(g)})"`:""}>${ROMAIN[g]}) ${GRANDS[g]}${fini?" ✔":""}</div>`;
+  }).join("");
+  document.getElementById("progression").innerHTML = STEPS.map((s,i)=>{
+    const c=D.fait[s.id]?"ok":(i===D.i?"ici":"");
+    return `<span class="${c} ${s.optionnel?"opt":""}"></span>`;
+  }).join("");
+}
+
+/* ---------- bilan final ---------- */
+function rendreRecap(){
+  let premierCoup=0, total=0, prof=0, h="";
+  [3,4,5].forEach(g=>{
+    const lignes=STEPS.filter(s=>s.g===g).map(s=>{
+      const f=D.fait[s.id];
+      let etat="—";
+      if(s.type==="info"){ etat="lu"; }
+      else if(f){
+        if(!s.optionnel) total++;
+        if(f.prof){ etat="débloqué"; if(!s.optionnel) prof++; }
+        else if(f.essais<=1){ etat="✔ du 1<sup>er</sup> coup"; if(!s.optionnel) premierCoup++; }
+        else etat=`✔ en ${f.essais} essais`;
+      }
+      return `<tr><td>${s.titre}${s.optionnel?" (défi)":""}</td><td>${etat}</td></tr>`;
+    }).join("");
+    h+=`<h3>${ROMAIN[g]}) ${GRANDS[g]}</h3><table class="recap">${lignes}</table>`;
+  });
+  const min=(D.t0&&D.t1)?Math.max(1,Math.round((D.t1-D.t0)/60000)):null;
+  $ecran.innerHTML=`
+  <div class="carte"><span class="pastille">Mon bilan</span><h2>Séance 2 terminée</h2>
+    <div class="bravo"><div class="gros">${premierCoup} / ${total}</div><div>étapes validées du premier coup${min?` · ${min} min`:""}${prof?` · ${prof} débloquée(s) par le professeur`:""}</div></div>
+    ${h}
+    <p class="aide">Montre cet écran à ton professeur.</p>
+  </div>
+  <div class="carte bleu"><h3 style="margin-top:0">Mon cours en PDF</h3>
+    <p>Tu peux enregistrer le résumé complet du cours (molécules, bilan, Lavoisier, équations, bilan équilibré).</p>
+    <div class="nom-pdf"><label for="nom-pdf"><strong>Ton prénom (ou ta lettre) :</strong></label><input type="text" id="nom-pdf" autocomplete="off"></div>
+    <button type="button" class="valide" onclick="imprimerCours()">Enregistrer mon cours en PDF</button>
+    <p class="aide" style="margin-top:10px">Sur iPad : dans la fenêtre d'impression, écarte deux doigts sur l'aperçu pour le zoomer, puis touche le bouton Partager et « Enregistrer dans Fichiers ». Sur ordinateur : choisis « Enregistrer au format PDF » comme imprimante.</p>
+  </div>
+  <div class="carte"><button type="button" class="secondaire" onclick="aller(0)">Revoir les étapes</button>
+  <button type="button" class="secondaire" id="b-reset" onclick="remise()">Effacer et recommencer (autre élève)</button></div>`;
+  $barre.innerHTML=`<div style="flex:1;text-align:center;font-weight:700;color:var(--bleu);font-size:17px">Bravo, présente cet écran à ton professeur</div>`;
+  chrome();
+  window.scrollTo({top:0});
+}
+let confirmReset=false;
+function remise(){
+  const b=document.getElementById("b-reset");
+  if(!confirmReset){ confirmReset=true; b.textContent="Appuie encore une fois pour tout effacer"; setTimeout(()=>{confirmReset=false; if(b) b.textContent="Effacer et recommencer (autre élève)";},4000); return; }
+  D={i:0,t0:null,t1:null,rep:{},fait:{},essais:{},ordre:{}}; sauver(); confirmReset=false; rendreEtape();
+}
+
+
+/* ---------- le cours à enregistrer en PDF ---------- */
+function coursHTML(nom){
+  const f=(t)=>`<strong>${t}</strong>`;
+  return `
+  <h1>Chapitre 4 – Les transformations chimiques</h1>
+  <p class="c-id"><strong>Partie 1 – La matière · Cours de la séance 2</strong> &nbsp;·&nbsp; Nom ou lettre : <strong>${nom||"……………………"}</strong> &nbsp;·&nbsp; Classe : 4e</p>
+
+  <div class="c-band">1 · Atomes, molécules et formules</div>
+  <ul>
+    <li>Une ${f("molécule")} est un ensemble d'${f("atomes")} liés entre eux. Chaque sorte d'atome a un ${f("symbole")} : ${f("H")} hydrogène, ${f("C")} carbone, ${f("O")} oxygène.</li>
+    <li>La ${f("formule")} d'une molécule indique quels atomes elle contient et combien : le petit chiffre en bas à droite d'un symbole (l'${f("indice")}) donne le nombre d'atomes de cette sorte. Pas d'indice : ${f("1 atome")}.</li>
+    <li>Modèles moléculaires : ${f("H")} blanc, ${f("C")} noir, ${f("O")} rouge.</li>
+  </ul>
+  <table><tr><th>Molécule</th><th>Formule</th><th>Atomes qu'elle contient</th></tr>
+    <tr><td>Eau</td><td>H₂O</td><td>2 H et 1 O</td></tr>
+    <tr><td>Dioxygène</td><td>O₂</td><td>2 O</td></tr>
+    <tr><td>Dioxyde de carbone</td><td>CO₂</td><td>1 C et 2 O</td></tr>
+    <tr><td>Méthane</td><td>CH₄</td><td>1 C et 4 H</td></tr></table>
+  <div class="c-mols">${mol("H2O","H₂O",86)}${mol("O2","O₂",76)}${mol("CO2","CO₂",104)}${mol("CH4","CH₄",80)}</div>
+
+  <div class="c-band">2 · La transformation chimique et son bilan</div>
+  <ul>
+    <li>Dans une ${f("transformation chimique")}, des espèces chimiques ${f("disparaissent")} (les ${f("réactifs")}) et de nouvelles espèces ${f("apparaissent")} (les ${f("produits")}).</li>
+    <li>Une ${f("combustion")} est une transformation chimique entre un combustible et le dioxygène.</li>
+    <li>On écrit le ${f("bilan")} avec une ${f("flèche")} (qui se lit « donne »), jamais avec un signe égal : ${f("réactifs → produits")}, ou en général ${f("A + B → C + D")}.</li>
+  </ul>
+  <div class="c-eq">paraffine + dioxygène → dioxyde de carbone + eau</div>
+  <p>Tests de reconnaissance : l'eau fait devenir bleu le sulfate de cuivre anhydre ; le dioxyde de carbone trouble l'eau de chaux.</p>
+
+  <div class="c-band">3 · La conservation des atomes (Lavoisier)</div>
+  <p>Au XVIII<sup>e</sup> siècle, ${f("Antoine Lavoisier")} montre en pesant qu'il y a ${f("autant de matière avant qu'après")} une transformation. On le résume par la phrase célèbre : « rien ne se perd, rien ne se crée, tout se transforme ».</p>
+  <p>À l'échelle des atomes : ${f("les atomes se conservent")}, ils sont seulement ${f("redistribués")} dans de nouvelles molécules.</p>
+
+  <div class="c-band">4 · Lire une équation (formules et coefficients)</div>
+  <div class="c-eq">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
+  <ul>
+    <li>Le chiffre ${f("devant")} une formule (le ${f("coefficient")}) donne le nombre de ${f("molécules")}.</li>
+    <li>Nombre d'atomes = ${f("coefficient × indice")}. Exemples : 2 O₂ → 2 × 2 = 4 atomes d'oxygène ; 2 H₂O → 2 × 2 = 4 atomes d'hydrogène et 2 atomes d'oxygène.</li>
+  </ul>
+  <table><tr><th>Atomes</th><th>Avant (CH₄ + 2 O₂)</th><th>Après (CO₂ + 2 H₂O)</th></tr>
+    <tr><td>Carbone (C)</td><td>1</td><td>1</td></tr>
+    <tr><td>Hydrogène (H)</td><td>4</td><td>4</td></tr>
+    <tr><td>Oxygène (O)</td><td>4</td><td>4</td></tr></table>
+
+  <div class="c-band">5 · Dire si un bilan est équilibré</div>
+  <p>Un bilan est ${f("équilibré")} quand il y a ${f("autant d'atomes de chaque sorte avant et après")}.</p>
+  <ul>
+    <li>Méthode : écrire les formules → compter les atomes ${f("avant")} → compter les atomes ${f("après")} → comparer.</li>
+    <li>Si tous les nombres sont égaux : le bilan est équilibré. Si un seul est différent : il ${f("n'est pas équilibré")}.</li>
+  </ul>
+  <table><tr><th>Bilan</th><th>Avant</th><th>Après</th><th>Équilibré ?</th></tr>
+    <tr><td>CH₄ + 2 O₂ → CO₂ + 2 H₂O</td><td>C 1 · H 4 · O 4</td><td>C 1 · H 4 · O 4</td><td>oui</td></tr>
+    <tr><td>H₂ + O₂ → H₂O</td><td>H 2 · O 2</td><td>H 2 · O 1</td><td>non</td></tr></table>
+  <p class="c-pied">M. Aguezzailou · SPC 2026-2027 Ch4 · Séance 2 · Cours (résumé)</p>`;
+}
+function imprimerCours(){
+  const inp=document.getElementById("nom-pdf");
+  const nom=inp?inp.value.trim().replace(/[<>&]/g,""):"";
+  document.getElementById("cours").innerHTML=coursHTML(nom);
+  setTimeout(()=>window.print(),150);
+}
+
+/* ---------- démarrage ---------- */
+if(D.i>=STEPS.length){ recapOK()?rendreRecap():(D.i=0,rendreEtape()); }
+else{
+  // ne jamais reprendre sur une étape non accessible
+  while(D.i>0 && !accessible(D.i)) D.i--;
+  rendreEtape();
+}
+</script>
+</body>
+</html>
